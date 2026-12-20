@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopNest | متجرك الأول للتسوق الإلكتروني</title>
+<meta name="description" content="تسوّق أفضل المنتجات بأسعار مميزة وتوصيل سريع ودفع آمن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+    colors: {
+      brand: { 50:'#eef7fa', 100:'#d5eaf1', 500:'#1b7f9e', 600:'#146a87', 700:'#0f5670', 800:'#0b4258', 900:'#083245' },
+      accent: { 400:'#fb923c', 500:'#f97316', 600:'#ea580c' },
+      sand: '#fff8f0'
+    }
+  } }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: 'Cairo', sans-serif; }
+  .ph { background: linear-gradient(135deg,#0f5670,#1b7f9e 60%,#f97316); }
+  .card-hover { transition: transform .25s, box-shadow .25s; }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -16px rgba(8,50,69,.35); }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+<!-- ================= الهيدر ================= -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <a href="#home" class="flex items-center gap-2 shrink-0">
+      <img src="logo.png" alt="شعار المتجر" class="h-10 w-auto" onerror="this.style.display='none'">
+      <span class="leading-tight">
+        <span class="block font-extrabold text-brand-800 text-lg" data-store>ShopNest</span>
+        <span class="block text-[11px] text-brand-500">تسوّق بذكاء</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+      <a href="#home" class="hover:text-accent-500">الرئيسية</a>
+      <a href="#products" class="hover:text-accent-500">منتجاتنا</a>
+      <a href="#why" class="hover:text-accent-500">لماذا نحن</a>
+      <a href="#reviews" class="hover:text-accent-500">آراء العملاء</a>
+      <a href="#order" class="hover:text-accent-500">تواصل معنا</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#order" class="bg-accent-500 hover:bg-accent-600 text-white text-sm font-bold px-4 py-2 rounded-lg transition">اطلب الآن</a>
+      <button id="menuBtn" class="md:hidden p-2 text-brand-800" aria-label="القائمة">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-sm font-semibold">
+    <a href="#home" class="block py-1">الرئيسية</a>
+    <a href="#products" class="block py-1">منتجاتنا</a>
+    <a href="#why" class="block py-1">لماذا نحن</a>
+    <a href="#reviews" class="block py-1">آراء العملاء</a>
+    <a href="#order" class="block py-1">تواصل معنا</a>
+  </div>
+</header>
+
+<!-- ================= البانر ================= -->
+<section id="home" class="relative min-h-[500px] md:min-h-[580px] flex items-center overflow-hidden ph">
+  <div class="absolute inset-0 bg-gradient-to-l from-brand-900/95 via-brand-900/70 to-brand-900/20"></div>
+  <div class="absolute -left-10 -bottom-10 text-[220px] md:text-[320px] opacity-20 select-none leading-none">🛍️</div>
+  <div class="relative max-w-6xl mx-auto px-4 py-16 w-full">
+    <div class="max-w-xl">
+      <span class="inline-block text-xs text-white/90 border border-white/30 bg-white/10 rounded-full px-3 py-1 mb-5">✨ عروض حصرية لفترة محدودة</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-[1.3]">كل ما تحتاجه في مكان واحد وبأسعار <span class="text-accent-400">تناسبك</span></h1>
+      <p class="mt-5 text-white/85 leading-8">منتجات مختارة بعناية، جودة مضمونة، وتوصيل سريع لباب بيتك مع دفع آمن ومريح.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#products" class="bg-accent-500 hover:bg-accent-600 text-white font-bold px-6 py-3 rounded-xl transition">تصفح المنتجات</a>
+        <a href="#order" class="border border-white/40 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl transition">تواصل معنا الآن</a>
+      </div>
+      <div class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/85">
+        <span>⭐ تقييم 4.9/5</span><span>🚚 توصيل سريع</span><span>💳 دفع آمن</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= أشهر المنتجات ================= -->
+<section id="products" class="bg-sand py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-extrabold text-brand-800">الأكثر مبيعاً</h2>
+      <p class="mt-2 text-slate-500 text-sm">منتجات يحبها عملاؤنا ويكررون شراءها</p>
+    </div>
+    <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- ================= لماذا نحن ================= -->
+<section id="why" class="py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-extrabold text-brand-800">لماذا تتسوق معنا؟</h2>
+      <p class="mt-2 text-slate-500 text-sm">نهتم بتفاصيل تجربتك من الطلب حتى الاستلام</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="reveal card-hover flex items-start gap-4 p-6 rounded-2xl border border-slate-100 bg-white shadow-sm">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-50 flex items-center justify-center text-2xl">✅</div>
+        <div><h3 class="font-bold text-brand-800">جودة مضمونة</h3><p class="text-sm text-slate-500 mt-1 leading-7">نختار منتجاتنا بعناية ونتأكد منها قبل وصولها إليك.</p></div>
+      </div>
+      <div class="reveal card-hover flex items-start gap-4 p-6 rounded-2xl border border-slate-100 bg-white shadow-sm">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-50 flex items-center justify-center text-2xl">🚚</div>
+        <div><h3 class="font-bold text-brand-800">توصيل سريع</h3><p class="text-sm text-slate-500 mt-1 leading-7">نوصل طلبك في أسرع وقت لباب بيتك مع تتبع الشحنة.</p></div>
+      </div>
+      <div class="reveal card-hover flex items-start gap-4 p-6 rounded-2xl border border-slate-100 bg-white shadow-sm">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-50 flex items-center justify-center text-2xl">🏷️</div>
+        <div><h3 class="font-bold text-brand-800">أسعار تنافسية</h3><p class="text-sm text-slate-500 mt-1 leading-7">عروض وخصومات مستمرة تناسب كل ميزانية.</p></div>
+      </div>
+      <div class="reveal card-hover flex items-start gap-4 p-6 rounded-2xl border border-slate-100 bg-white shadow-sm">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-50 flex items-center justify-center text-2xl">🎧</div>
+        <div><h3 class="font-bold text-brand-800">دعم عملاء 24/7</h3><p class="text-sm text-slate-500 mt-1 leading-7">فريقنا جاهز للرد على استفساراتك في أي وقت.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= الأرقام ================= -->
+<section class="bg-brand-700 py-14">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center text-white">
+    <div><div class="text-yellow-300 tracking-widest mb-2">★★★★★</div><div class="text-4xl font-extrabold text-accent-400"><span data-count="5000">0</span>+</div><div class="text-sm text-white/80 mt-1">عميل سعيد</div></div>
+    <div><div class="text-2xl mb-2">📦</div><div class="text-4xl font-extrabold text-accent-400"><span data-count="200">0</span>+</div><div class="text-sm text-white/80 mt-1">منتج متوفر</div></div>
+    <div><div class="text-2xl mb-2">🏆</div><div class="text-4xl font-extrabold text-accent-400"><span data-count="5">0</span> سنوات</div><div class="text-sm text-white/80 mt-1">خبرة في التجارة الإلكترونية</div></div>
+  </div>
+</section>
+
+<!-- ================= الآراء ================= -->
+<section id="reviews" class="py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-extrabold text-brand-800">آراء عملائنا</h2>
+      <p class="mt-2 text-slate-500 text-sm">شهادات حقيقية من عملاء جرّبوا التسوق معنا</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="reveal card-hover text-center p-6 rounded-2xl border border-slate-100 shadow-sm bg-white">
+        <div class="w-14 h-14 mx-auto rounded-full bg-brand-100 text-brand-700 font-extrabold flex items-center justify-center text-xl">م</div>
+        <div class="text-yellow-400 mt-3">★★★★★</div>
+        <h3 class="font-bold text-brand-800 mt-1">محمد أحمد</h3>
+        <p class="text-sm text-slate-500 mt-2 leading-7">الطلب وصلني في الموعد والمنتج مطابق للصور تماماً. أكيد حاطلب تاني.</p>
+      </div>
+      <div class="reveal card-hover text-center p-6 rounded-2xl border border-slate-100 shadow-sm bg-white">
+        <div class="w-14 h-14 mx-auto rounded-full bg-accent-400/20 text-accent-600 font-extrabold flex items-center justify-center text-xl">ن</div>
+        <div class="text-yellow-400 mt-3">★★★★★</div>
+        <h3 class="font-bold text-brand-800 mt-1">نهى عبد الله</h3>
+        <p class="text-sm text-slate-500 mt-2 leading-7">تعامل راقي ورد سريع على الواتساب، والأسعار ممتازة مقارنة بغيرهم.</p>
+      </div>
+      <div class="reveal card-hover text-center p-6 rounded-2xl border border-slate-100 shadow-sm bg-white">
+        <div class="w-14 h-14 mx-auto rounded-full bg-brand-100 text-brand-700 font-extrabold flex items-center justify-center text-xl">ع</div>
+        <div class="text-yellow-400 mt-3">★★★★★</div>
+        <h3 class="font-bold text-brand-800 mt-1">عمر الطيب</h3>
+        <p class="text-sm text-slate-500 mt-2 leading-7">تغليف ممتاز وجودة عالية. أنصح الجميع بالتجربة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= نموذج الطلب ================= -->
+<section id="order" class="bg-sand py-16 md:py-20">
+  <div class="max-w-xl mx-auto px-4">
+    <div class="bg-white rounded-3xl shadow-xl shadow-brand-900/10 p-6 md:p-9">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-brand-800 text-center">اطلب منتجك الآن</h2>
+      <p class="mt-2 text-slate-500 text-sm text-center">اترك بياناتك وسنتواصل معك لتأكيد الطلب خلال دقائق</p>
+      <form id="orderForm" class="mt-7 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block text-sm font-semibold text-slate-600">الاسم الكامل
+            <input id="fName" required type="text" placeholder="أدخل اسمك الكامل" class="mt-1 w-full border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-400">
+          </label>
+          <label class="block text-sm font-semibold text-slate-600">رقم الواتساب
+            <input id="fPhone" required type="tel" dir="ltr" placeholder="+000 000 000 000" class="mt-1 w-full border border-slate-200 rounded-xl px-4 py-3 text-left focus:outline-none focus:ring-2 focus:ring-accent-400">
+          </label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block text-sm font-semibold text-slate-600">المنتج المطلوب
+            <select id="fProd" required class="mt-1 w-full border border-slate-200 rounded-xl px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-accent-400"></select>
+          </label>
+          <label class="block text-sm font-semibold text-slate-600">الكمية
+            <select id="fQty" required class="mt-1 w-full border border-slate-200 rounded-xl px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-accent-400">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5 أو أكثر</option>
+            </select>
+          </label>
+        </div>
+        <label class="block text-sm font-semibold text-slate-600">عنوان التوصيل
+          <input id="fAddr" required type="text" placeholder="المدينة / الحي" class="mt-1 w-full border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-400">
+        </label>
+        <button type="submit" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3.5 rounded-xl transition">إرسال الطلب عبر واتساب</button>
+        <p class="text-center text-xs text-slate-400">🔒 بياناتك آمنة تماماً وسنتواصل معك فوراً</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= الفوتر ================= -->
+<footer class="bg-brand-900 text-white pt-14 pb-8">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-10">
+    <div>
+      <div class="flex items-center gap-2">
+        <img src="logo.png" alt="شعار المتجر" class="h-10 w-auto" onerror="this.style.display='none'">
+        <span class="font-extrabold text-lg" data-store>ShopNest</span>
+      </div>
+      <p class="mt-4 text-sm text-white/70 leading-7">متجرك الإلكتروني للتسوق بثقة، منتجات مميزة وتوصيل سريع.</p>
+    </div>
+    <div>
+      <h4 class="font-bold mb-4">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm text-white/70">
+        <li><a href="#home" class="hover:text-accent-400">الرئيسية</a></li>
+        <li><a href="#products" class="hover:text-accent-400">منتجاتنا</a></li>
+        <li><a href="#why" class="hover:text-accent-400">لماذا نحن</a></li>
+        <li><a href="#order" class="hover:text-accent-400">اطلب الآن</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold mb-4">تواصل معنا</h4>
+      <ul class="space-y-2 text-sm text-white/70">
+        <li>📞 <a id="ftPhone" dir="ltr" class="hover:text-accent-400" href="#">—</a></li>
+        <li>✉️ <a id="ftMail" class="hover:text-accent-400" href="#">—</a></li>
+        <li>📍 <span id="ftAddr">—</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 mt-10 pt-6 border-t border-white/10 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+    <span>© <span id="yr"></span> <span data-store>ShopNest</span>. جميع الحقوق محفوظة</span>
+    <span>الدفع عند الاستلام · تحويل بنكي</span>
+  </div>
+</footer>
+
+<a id="waFloat" target="_blank" rel="noopener" aria-label="واتساب" class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center shadow-lg text-2xl">💬</a>
+
+<script>
+/* =====================================================
+   ✏️ عدّل بيانات متجرك هنا فقط
+   ===================================================== */
+const CONFIG = {
+  store: 'ShopNest',
+  whatsapp: '249912345678',        // رقم الواتساب بصيغة دولية بدون + أو أصفار
+  email: 'info@example.com',
+  address: 'الخرطوم، السودان',
+  currency: 'ج.س'                  // عملة الأسعار
+};
+
+// img: ضع رابط صورة المنتج (أو اسم ملف داخل المجلد مثل 'p1.jpg')، أو اتركه فارغاً لتظهر أيقونة
+const PRODUCTS = [
+  { name: 'منتج مميز 1', desc: 'وصف قصير للمنتج ومميزاته', price: 15000, old: 20000, emoji: '🎧', img: '', tag: 'خصم 25%' },
+  { name: 'منتج مميز 2', desc: 'وصف قصير للمنتج ومميزاته', price: 25000, old: 0,     emoji: '⌚', img: '', tag: 'الأكثر مبيعاً' },
+  { name: 'منتج مميز 3', desc: 'وصف قصير للمنتج ومميزاته', price: 9000,  old: 12000, emoji: '👜', img: '', tag: 'جديد' },
+  { name: 'منتج مميز 4', desc: 'وصف قصير للمنتج ومميزاته', price: 18000, old: 0,     emoji: '👟', img: '', tag: 'عرض خاص' }
+];
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('en-US');
+const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+document.querySelectorAll('[data-store]').forEach(e => e.textContent = CONFIG.store);
+$('#yr').textContent = new Date().getFullYear();
+$('#ftPhone').textContent = '+' + CONFIG.whatsapp;
+$('#ftPhone').href = 'tel:+' + CONFIG.whatsapp;
+$('#ftMail').textContent = CONFIG.email;
+$('#ftMail').href = 'mailto:' + CONFIG.email;
+$('#ftAddr').textContent = CONFIG.address;
+$('#waFloat').href = waLink(`مرحباً ${CONFIG.store}، أود الاستفسار عن المنتجات.`);
+
+const grid = $('#productsGrid'), sel = $('#fProd');
+sel.innerHTML = '<option value="">اختر المنتج</option>';
+PRODUCTS.forEach((p, i) => {
+  sel.insertAdjacentHTML('beforeend', `<option value="${p.name}">${p.name}</option>`);
+  const media = p.img
+    ? `<img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=&quot;text-7xl&quot;>${p.emoji}</span>'">`
+    : `<span class="text-7xl">${p.emoji}</span>`;
+  grid.insertAdjacentHTML('beforeend', `
+    <article class="reveal card-hover bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+      <div class="relative h-44 ph flex items-center justify-center overflow-hidden">
+        ${media}
+        <span class="absolute top-3 right-3 bg-accent-500 text-white text-xs font-bold px-3 py-1 rounded-full">${p.tag}</span>
+      </div>
+      <div class="p-5 flex flex-col flex-1">
+        <h3 class="font-bold text-brand-800">${p.name}</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-6">${p.desc}</p>
+        <div class="mt-4 flex items-end gap-2">
+          <span class="text-xl font-extrabold text-accent-600">${fmt(p.price)} ${CONFIG.currency}</span>
+          ${p.old ? `<span class="text-xs text-slate-400 line-through">${fmt(p.old)}</span>` : ''}
+        </div>
+        <button data-buy="${i}" class="mt-4 w-full bg-accent-500 hover:bg-accent-600 text-white text-sm font-bold py-2.5 rounded-lg transition">اطلب الآن</button>
+      </div>
+    </article>`);
+});
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('[data-buy]');
+  if (!b) return;
+  sel.value = PRODUCTS[b.dataset.buy].name;
+  $('#order').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => $('#fName').focus({ preventScroll: true }), 700);
+});
+
+$('#orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `مرحباً ${CONFIG.store} 👋\nأرغب بطلب:\n• المنتج: ${sel.value}\n• الكمية: ${$('#fQty').value}\n• الاسم: ${$('#fName').value}\n• الواتساب: ${$('#fPhone').value}\n• العنوان: ${$('#fAddr').value}`;
+  window.open(waLink(msg), '_blank');
+});
+
+$('#menuBtn').addEventListener('click', () => $('#mobileMenu').classList.toggle('hidden'));
+$('#mobileMenu').addEventListener('click', e => { if (e.target.tagName === 'A') $('#mobileMenu').classList.add('hidden'); });
+
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const co = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const el = en.target, end = +el.dataset.count, t0 = performance.now();
+  const tick = t => {
+    const k = Math.min((t - t0) / 1500, 1);
+    el.textContent = Math.round(end * k).toLocaleString('en-US');
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  co.unobserve(el);
+}), { threshold: .6 });
+document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+</script>
+</body>
+</html>
